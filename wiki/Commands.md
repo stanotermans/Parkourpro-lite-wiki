@@ -866,7 +866,7 @@ Example:
 
 Edition: Pro + Lite
 
-Sets hologram text. Separate lines with `|`. For a checkpoint: `sethologram <name> checkpoint <#> <text>`.
+Sets hologram text. Separate lines with `|`. Use `default` as text to go back to the text from config.yml. For a checkpoint: `sethologram <name> checkpoint <#> <text>`.
 
 Example:
 

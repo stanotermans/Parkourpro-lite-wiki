@@ -273,7 +273,7 @@ footer a{color:var(--ink-2)}
         <div class="stat"><b>1.8 – 26.x</b><span>Minecraft versions</span></div>
         <div class="stat"><b>23</b><span>Bundled languages</span></div>
         <div class="stat"><b>90+</b><span>Subcommands (Pro)</span></div>
-        <div class="stat"><b>v1.1.0</b><span>Current release</span></div>
+        <div class="stat"><b>v1.1.1</b><span>Current release</span></div>
       </div>
       <div class="card-grid">
         <div class="card"><div class="ico">🏁</div><h4>Pressure-plate courses</h4><p>Gold plates start and finish a run, iron plates are checkpoints. No schematics, no region tools: walk the course and place plates.</p></div>
@@ -330,7 +330,7 @@ footer a{color:var(--ink-2)}
       <h2><span class="num">02</span>Installation</h2>
       <p class="lead">One jar, no hard dependencies. Everything else is optional and detected automatically.</p>
       <ol class="steps">
-        <li><b>Drop the jar in <code>plugins/</code></b><p>Use <code>ParkourPro-1.1.0.jar</code> or <code>ParkourProLite-1.1.0.jar</code>. Never run both editions at the same time.</p></li>
+        <li><b>Drop the jar in <code>plugins/</code></b><p>Use <code>ParkourPro-1.1.1.jar</code> or <code>ParkourProLite-1.1.1.jar</code>. Never run both editions at the same time.</p></li>
         <li><b>Restart the server</b><p>The plugin writes <code>config.yml</code>, <code>parkours.yml</code>, <code>records.yml</code> and a <code>languages/</code> folder with all 23 translations.</p></li>
         <li><b>Pick a language and storage</b><p>Set <code>language</code> in config.yml (for example <code>nl_NL</code>). Enable <code>mysql</code> if you run a network, otherwise records stay in <code>records.yml</code>.</p></li>
         <li><b>Optional add-ons</b><p>LuckPerms (rank prefixes on holograms), PlaceholderAPI (placeholders), <span class="pro-only">WorldGuard (region restriction), ItemsAdder (custom icons in the timer), </span>and for Pro a Discord bot token.</p></li>
@@ -453,7 +453,7 @@ footer a{color:var(--ink-2)}
       <div class="cmd pro-only" data-cat="rules"><div class="sig">/parkour addbuildplate <span class="arg">&lt;parkour&gt; &lt;block&gt;</span> <span class="opt">[x,y,z …]</span></div><p class="desc">A plate that temporarily places blocks at the given offsets (default from config), removed after a delay.</p><div class="meta"><span class="badge pro">Pro</span></div></div>
 
       <h3 data-cat="holo">Holograms</h3>
-      <div class="cmd" data-cat="holo"><div class="sig">/parkour sethologram <span class="arg">&lt;name&gt; &lt;start|end|checkpoint|leaderboard&gt; &lt;text&gt;</span></div><p class="desc">Sets hologram text. Separate lines with <code>|</code>. For a checkpoint: <code>sethologram &lt;name&gt; checkpoint &lt;#&gt; &lt;text&gt;</code>. Colour codes and hex colours are supported.</p><div class="meta"><span class="badge both">Pro + Lite</span></div></div>
+      <div class="cmd" data-cat="holo"><div class="sig">/parkour sethologram <span class="arg">&lt;name&gt; &lt;start|end|checkpoint|leaderboard&gt; &lt;text&gt;</span></div><p class="desc">Sets hologram text. Separate lines with <code>|</code>. Use <code>default</code> as text to go back to the text from config.yml. For a checkpoint: <code>sethologram &lt;name&gt; checkpoint &lt;#&gt; &lt;text&gt;</code>. Colour codes and hex colours are supported.</p><div class="meta"><span class="badge both">Pro + Lite</span></div></div>
       <div class="cmd" data-cat="holo"><div class="sig">/parkour addleaderboard <span class="arg">&lt;name&gt;</span></div><p class="desc">Creates (or moves) the leaderboard hologram at the block you are looking at.</p><div class="meta"><span class="badge both">Pro + Lite</span></div></div>
       <div class="cmd" data-cat="holo"><div class="sig">/parkour setleaderboardsize <span class="arg">&lt;name&gt; &lt;size&gt;</span></div><p class="desc">Number of entries shown on the leaderboard hologram.</p><div class="meta"><span class="badge both">Pro + Lite</span></div></div>
       <div class="cmd" data-cat="holo"><div class="sig">/parkour movehologram <span class="arg">&lt;parkour&gt; &lt;start|end|leaderboard|checkpoint[:#]&gt;</span></div><p class="desc">Moves a hologram to the block you are looking at.</p><div class="meta"><span class="badge both">Pro + Lite</span></div></div>
@@ -748,6 +748,16 @@ GET /api/season</pre>
     <!-- ============ CHANGELOG ============ -->
     <section class="doc" id="changelog">
       <h2><span class="num">16</span>Changelog</h2>
+      <h3>1.1.1</h3>
+      <ul>
+        <li><b>Both:</b> Minecraft 26.4 support.</li>
+        <li><b>Both:</b> no more lost inventories: on a stop or restart everyone in a parkour or the wizard gets their inventory back first, and a copy on disk restores it after a crash.</li>
+        <li><b>Both:</b> the creation wizard keeps your inventory and gives it back when you finish, cancel or log out.</li>
+        <li><b>Both:</b> falling back to the start, and <code>/parkour reset</code>, restart the timer, checkpoints and splits.</li>
+        <li><b>Both:</b> <code>/parkour sethologram</code> works again; <code>default</code> as text goes back to config.yml. <code>%parkour%</code> is filled in on all holograms.</li>
+        <li><b>Lite:</b> parkours without checkpoints work again, and their leaderboard no longer disappears after <code>/parkour reload</code>.</li>
+        <li><b>Pro:</b> the ItemsAdder icons are included and installed, and the resource pack is rebuilt once; icon placeholders show the icon.</li>
+      </ul>
       <h3>1.1.0</h3>
       <ul>
         <li><b>Pro:</b> item frame map boards, a leaderboard poster on maps with header, podium heads, rows and footer (<code>/parkour mapboard</code>).</li>
@@ -915,7 +925,7 @@ GET /api/season</pre>
         <li><b>Feature requests and setup help:</b> welcome as well. Pro buyers get priority support.</li>
         <li><b>Happy with the plugin?</b> Leave a review on <a href="#downloads">the platform you downloaded it from</a>. It is the best way to support the project.</li>
       </ul>
-      <footer>ParkourPro &amp; ParkourPro Lite by Sotermans · Wiki for version 1.1.0 · Minecraft 1.8 – 26.x</footer>
+      <footer>ParkourPro &amp; ParkourPro Lite by Sotermans · Wiki for version 1.1.1 · Minecraft 1.8 – 26.x</footer>
     </section>
   </main>
 </div>

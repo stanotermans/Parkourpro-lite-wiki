@@ -1,5 +1,30 @@
 # Changelog
 
+## 1.1.1
+
+### Pro and Lite
+
+- **Minecraft 26.4** support.
+- **No more lost inventories**: when the server stops or restarts, everyone in a parkour (or in the creation wizard) gets their inventory back first. The inventory is also kept on disk (`inventory-backups/`), so after a crash players get it back when they join again.
+- **Creation wizard keeps your inventory** and gives it back when you finish or cancel the wizard, or when you log out.
+- **Falling back to the start restarts the run**: timer, checkpoints and splits reset when a fall (or the anti-cheat) sends you back to the start or reset location. `/parkour reset` now restarts the timer too.
+- **`/parkour sethologram` works again**: custom hologram text for a parkour is used instead of always the text from config.yml. Holograms without custom text still follow config.yml. Use `/parkour sethologram <parkour> <type> default` to go back to the config text.
+- **`%parkour%` in holograms** is now replaced with the parkour name (start, end, checkpoints and leaderboard headers).
+
+### Lite only
+
+- **Parkours without checkpoints** work again: a start and an end are enough.
+- The leaderboard no longer disappears after `/parkour reload` (this happened for parkours without checkpoints).
+
+### Pro only
+
+- **ItemsAdder icons**: the six ParkourPro icons are now included and installed into ItemsAdder, and the resource pack is rebuilt once (`/iazip`). Turn this off with `itemsadder-auto-zip: false`. Icons you replace yourself are never overwritten.
+- `:parkourpro_timer:` and the other icon placeholders now show the ItemsAdder icon in holograms, the timer and messages.
+
+### Note
+
+Custom hologram texts set with `/parkour sethologram` before this update were not saved. Run the command once more to set them again.
+
 ## 1.1.0
 
 ### Pro only

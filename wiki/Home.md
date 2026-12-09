@@ -1,6 +1,6 @@
 # ParkourPro Wiki
 
-Documentation for **ParkourPro** (premium) and **ParkourPro Lite** (free), version 1.1.0, for Spigot and Paper on Minecraft **1.8 through 26.x**.
+Documentation for **ParkourPro** (premium) and **ParkourPro Lite** (free), version 1.1.1, for Spigot and Paper on Minecraft **1.8 through 26.x**.
 
 | Page | Contents |
 |---|---|
